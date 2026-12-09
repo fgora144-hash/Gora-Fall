@@ -1,0 +1,385 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Authenticated DIASPORA LUX user profile and loyalty status",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "country": { "type": "string" },
+        "preferredCurrency": { "type": "string", "enum": ["EUR", "USD", "CAD", "GBP"] },
+        "loyaltyPoints": { "type": "integer" },
+        "loyaltyTier": { "type": "string", "enum": ["BRONZE", "SILVER", "GOLD", "DIAMOND"] },
+        "accountStatus": { "type": "string", "enum": ["ACTIVE", "SUSPENDED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "country", "preferredCurrency", "loyaltyPoints", "loyaltyTier", "accountStatus", "createdAt", "updatedAt"]
+    },
+    "UserPrivateContact": {
+      "title": "UserPrivateContact",
+      "description": "Isolated PII contact and shipping info owned strictly by the user",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "shippingAddress": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "updatedAt"]
+    },
+    "PlatformConfig": {
+      "title": "PlatformConfig",
+      "description": "Owner-configured commissions, subscription fees, ad pricing, and loyalty rules",
+      "type": "object",
+      "properties": {
+        "commissionParfum": { "type": "number" },
+        "commissionShoes": { "type": "number" },
+        "commissionClothing": { "type": "number" },
+        "commissionMen": { "type": "number" },
+        "commissionWomen": { "type": "number" },
+        "commissionAfricanLuxury": { "type": "number" },
+        "commissionAccessories": { "type": "number" },
+        "premiumShopMonthlyPriceEur": { "type": "number" },
+        "adBoostPriceEur": { "type": "number" },
+        "loyaltyPointsPerEuro": { "type": "integer" },
+        "loyaltyDiscountPercent": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["commissionParfum", "commissionShoes", "commissionClothing", "commissionMen", "commissionWomen", "commissionAfricanLuxury", "commissionAccessories", "premiumShopMonthlyPriceEur", "adBoostPriceEur", "loyaltyPointsPerEuro", "loyaltyDiscountPercent", "updatedAt"]
+    },
+    "SellerShop": {
+      "title": "SellerShop",
+      "description": "Verified multi-vendor boutique with KYC and anti-fraud metrics",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "shopName": { "type": "string" },
+        "country": { "type": "string" },
+        "city": { "type": "string" },
+        "description": { "type": "string" },
+        "verificationStatus": { "type": "string", "enum": ["PENDING", "VERIFIED", "SUSPENDED", "REJECTED"] },
+        "verifiedBadgeIssued": { "type": "boolean" },
+        "identityDocRef": { "type": "string" },
+        "phoneVerified": { "type": "boolean" },
+        "originDeclaration": { "type": "string" },
+        "payoutProvider": { "type": "string", "enum": ["STRIPE_CONNECT", "PAYPAL_PAYOUTS", "MOBILE_MONEY"] },
+        "subscriptionTier": { "type": "string", "enum": ["STANDARD", "PREMIUM"] },
+        "subscriptionPaidEur": { "type": "number" },
+        "rating": { "type": "number" },
+        "verifiedSalesCount": { "type": "integer" },
+        "deliveryRatePercent": { "type": "number" },
+        "claimsCount": { "type": "integer" },
+        "fraudRiskScore": { "type": "integer" },
+        "availableBalanceEur": { "type": "number" },
+        "pendingPayoutEur": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "shopName", "country", "city", "description", "verificationStatus", "verifiedBadgeIssued", "identityDocRef", "phoneVerified", "originDeclaration", "payoutProvider", "subscriptionTier", "subscriptionPaidEur", "rating", "verifiedSalesCount", "deliveryRatePercent", "claimsCount", "fraudRiskScore", "availableBalanceEur", "pendingPayoutEur", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Verified luxury marketplace item",
+      "type": "object",
+      "properties": {
+        "sellerId": { "type": "string" },
+        "sellerName": { "type": "string" },
+        "sellerCountry": { "type": "string" },
+        "sellerVerified": { "type": "boolean" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string", "enum": ["PARFUMS", "CHAUSSURES", "VETEMENTS", "MODE_HOMME", "MODE_FEMME", "MODE_AFRICAINE", "ACCESSOIRES"] },
+        "priceEur": { "type": "number" },
+        "stock": { "type": "integer" },
+        "originCountry": { "type": "string" },
+        "brandName": { "type": "string" },
+        "authenticityCode": { "type": "string" },
+        "imageKey": { "type": "string" },
+        "sponsored": { "type": "boolean" },
+        "sponsorFeePaidEur": { "type": "number" },
+        "moderationStatus": { "type": "string", "enum": ["PENDING_REVIEW", "APPROVED", "FLAGGED", "SUSPENDED"] },
+        "aiRiskSummary": { "type": "string" },
+        "salesCount": { "type": "integer" },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sellerId", "sellerName", "sellerCountry", "sellerVerified", "title", "description", "category", "priceEur", "stock", "originCountry", "brandName", "authenticityCode", "imageKey", "sponsored", "sponsorFeePaidEur", "moderationStatus", "salesCount", "rating", "reviewCount", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Buyer-protected order with real commission calculation and delivery tracking",
+      "type": "object",
+      "properties": {
+        "buyerId": { "type": "string" },
+        "buyerName": { "type": "string" },
+        "sellerId": { "type": "string" },
+        "sellerName": { "type": "string" },
+        "productId": { "type": "string" },
+        "productTitle": { "type": "string" },
+        "category": { "type": "string" },
+        "quantity": { "type": "integer" },
+        "unitPriceEur": { "type": "number" },
+        "shippingFeeEur": { "type": "number" },
+        "taxEur": { "type": "number" },
+        "loyaltyDiscountEur": { "type": "number" },
+        "totalEur": { "type": "number" },
+        "currency": { "type": "string" },
+        "commissionRate": { "type": "number" },
+        "commissionEur": { "type": "number" },
+        "sellerNetEur": { "type": "number" },
+        "paymentProvider": { "type": "string" },
+        "paymentStatus": { "type": "string", "enum": ["CONFIRMED", "PENDING_GATEWAY", "REFUNDED"] },
+        "paymentReference": { "type": "string" },
+        "shippingCountry": { "type": "string" },
+        "shippingCity": { "type": "string" },
+        "estimatedDeliveryDays": { "type": "integer" },
+        "returnPolicy": { "type": "string" },
+        "trackingCode": { "type": "string" },
+        "shipmentProofNote": { "type": "string" },
+        "orderStatus": { "type": "string", "enum": ["PAID", "PREPARING", "SHIPPED", "DELIVERED", "DISPUTED", "REFUNDED"] },
+        "disputeReason": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["buyerId", "buyerName", "sellerId", "sellerName", "productId", "productTitle", "category", "quantity", "unitPriceEur", "shippingFeeEur", "taxEur", "loyaltyDiscountEur", "totalEur", "currency", "commissionRate", "commissionEur", "sellerNetEur", "paymentProvider", "paymentStatus", "paymentReference", "shippingCountry", "shippingCity", "estimatedDeliveryDays", "returnPolicy", "orderStatus", "createdAt", "updatedAt"]
+    },
+    "FinancialTransaction": {
+      "title": "FinancialTransaction",
+      "description": "Immutable financial ledger record for owner revenues, payouts, and refunds",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["ORDER_COMMISSION", "SELLER_SUBSCRIPTION", "AD_PROMOTION", "SELLER_PAYOUT", "REFUND"] },
+        "actorId": { "type": "string" },
+        "actorName": { "type": "string" },
+        "orderId": { "type": "string" },
+        "grossAmountEur": { "type": "number" },
+        "ownerRevenueEur": { "type": "number" },
+        "sellerNetEur": { "type": "number" },
+        "status": { "type": "string", "enum": ["CONFIRMED", "PENDING_PAYOUT", "COMPLETED", "REVERSED"] },
+        "provider": { "type": "string" },
+        "reference": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["type", "actorId", "actorName", "grossAmountEur", "ownerRevenueEur", "sellerNetEur", "status", "provider", "reference", "createdAt"]
+    },
+    "ProductReview": {
+      "title": "ProductReview",
+      "description": "Verified purchase review",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string" },
+        "orderId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string" },
+        "verifiedPurchase": { "type": "boolean" },
+        "moderationStatus": { "type": "string", "enum": ["VISIBLE", "HIDDEN"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "orderId", "authorId", "authorName", "rating", "comment", "verifiedPurchase", "moderationStatus", "createdAt"]
+    },
+    "StylePost": {
+      "title": "StylePost",
+      "description": "Mon Style Diaspora community lookbook post",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "caption": { "type": "string" },
+        "categoryTag": { "type": "string" },
+        "productId": { "type": "string" },
+        "productTitle": { "type": "string" },
+        "verifiedPurchase": { "type": "boolean" },
+        "orderId": { "type": "string" },
+        "mediaType": { "type": "string", "enum": ["PHOTO", "VIDEO"] },
+        "mediaUri": { "type": "string" },
+        "likesCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "moderationStatus": { "type": "string", "enum": ["VISIBLE", "FLAGGED", "REMOVED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "caption", "categoryTag", "verifiedPurchase", "mediaType", "likesCount", "commentsCount", "moderationStatus", "createdAt", "updatedAt"]
+    },
+    "StyleComment": {
+      "title": "StyleComment",
+      "description": "Comment on a Mon Style Diaspora post",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "text", "createdAt"]
+    },
+    "DatingProfile": {
+      "title": "DatingProfile",
+      "description": "Independent adult serious-relationship profile",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "age": { "type": "integer" },
+        "country": { "type": "string" },
+        "city": { "type": "string" },
+        "profession": { "type": "string" },
+        "languages": { "type": "array" },
+        "interests": { "type": "array" },
+        "relationshipGoal": { "type": "string", "enum": ["MARIAGE", "RELATION_SERIEUSE", "PARTENAIRE_DE_VIE"] },
+        "bio": { "type": "string" },
+        "photoKey": { "type": "string" },
+        "adultConfirmed": { "type": "boolean" },
+        "verificationStatus": { "type": "string", "enum": ["PENDING", "VERIFIED", "SUSPENDED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "age", "country", "city", "profession", "languages", "interests", "relationshipGoal", "bio", "adultConfirmed", "verificationStatus", "createdAt", "updatedAt"]
+    },
+    "DatingRequest": {
+      "title": "DatingRequest",
+      "description": "Serious dating contact request and moderation status",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "receiverId": { "type": "string" },
+        "receiverName": { "type": "string" },
+        "participantIds": { "type": "array" },
+        "status": { "type": "string", "enum": ["PENDING", "ACCEPTED", "DECLINED", "BLOCKED", "REPORTED"] },
+        "introMessage": { "type": "string" },
+        "reportReason": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "senderName", "receiverId", "receiverName", "participantIds", "status", "introMessage", "createdAt", "updatedAt"]
+    },
+    "DatingMessage": {
+      "title": "DatingMessage",
+      "description": "Private message in an accepted serious dating thread",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "participantIds": { "type": "array" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "senderName", "participantIds", "text", "createdAt"]
+    },
+    "FraudReport": {
+      "title": "FraudReport",
+      "description": "Anti-fraud, counterfeit, or abuse report for admin review",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["SELLER", "PRODUCT", "STYLE_POST", "DATING_PROFILE"] },
+        "targetId": { "type": "string" },
+        "reason": { "type": "string" },
+        "aiRiskScore": { "type": "integer" },
+        "status": { "type": "string", "enum": ["OPEN", "INVESTIGATING", "RESOLVED", "DISMISSED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "targetType", "targetId", "reason", "aiRiskScore", "status", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable admin audit log entry",
+      "type": "object",
+      "properties": {
+        "actorId": { "type": "string" },
+        "actorEmail": { "type": "string" },
+        "action": { "type": "string" },
+        "targetType": { "type": "string" },
+        "targetId": { "type": "string" },
+        "details": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorId", "actorEmail", "action", "targetType", "targetId", "details", "createdAt"]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Authorized platform administrator record",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Platform administrators"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "User account and loyalty tier"
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateContact" },
+      "description": "Isolated PII contact info"
+    },
+    "/platformConfig/{configId}": {
+      "schema": { "$ref": "#/entities/PlatformConfig" },
+      "description": "Owner monetization & loyalty config"
+    },
+    "/sellers/{sellerId}": {
+      "schema": { "$ref": "#/entities/SellerShop" },
+      "description": "Verified multi-vendor boutiques"
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Marketplace products"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Buyer-protected orders"
+    },
+    "/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/FinancialTransaction" },
+      "description": "Financial ledger"
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/ProductReview" },
+      "description": "Verified buyer product reviews"
+    },
+    "/stylePosts/{postId}": {
+      "schema": { "$ref": "#/entities/StylePost" },
+      "description": "Mon Style Diaspora community posts"
+    },
+    "/stylePosts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/StyleComment" },
+      "description": "Comments on style posts"
+    },
+    "/datingProfiles/{profileId}": {
+      "schema": { "$ref": "#/entities/DatingProfile" },
+      "description": "Independent adult serious dating profiles"
+    },
+    "/datingRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/DatingRequest" },
+      "description": "Contact requests, blocks, and reports"
+    },
+    "/datingRequests/{requestId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/DatingMessage" },
+      "description": "Private messages in serious dating threads"
+    },
+    "/fraudReports/{reportId}": {
+      "schema": { "$ref": "#/entities/FraudReport" },
+      "description": "Anti-fraud and abuse reports"
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Append-only admin audit trail"
+    }
+  }
+}

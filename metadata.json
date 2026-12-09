@@ -1,0 +1,6 @@
+{
+  "name": "Diaspora Lux",
+  "description": "Marketplace internationale premium, communauté style et espace rencontres sérieuses.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
